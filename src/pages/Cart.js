@@ -195,36 +195,20 @@ useEffect(() => {
     
     const { email, name, phone } = formValues;
 
-    const orderPayload = {
-      contact_name: name || "Guest",
-      contact_email: email,
-      contact_phone: phone,
-      message: message,
-      promo_code: promoCode
-    };
-
     try {
-      // Insert order
-      const { data: order, error: orderError } = await supabase
-        .from("orders")
-        .insert(orderPayload)
-        .select()
-        .single();
+      const { error: orderError } = await supabase.rpc("place_enquiry", {
+        p_contact_name: name || "Guest",
+        p_contact_email: email,
+        p_contact_phone: phone,
+        p_message: message,
+        p_promo_code: promoCode,
+        p_items: normalizedCart.map((item) => ({
+          product_id: item.product_id,
+          quantity: item.quantity || 1,
+        })),
+      });
 
       if (orderError) throw orderError;
-
-      // Insert order items
-      const itemsPayload = normalizedCart.map(item => ({
-        order_id: order.id,
-        product_id: item.product_id,
-        quantity: item.quantity,
-      }));
-
-      const { error: itemsError } = await supabase
-        .from("order_items")
-        .insert(itemsPayload);
-
-      if (itemsError) throw itemsError;
 
       toast.success("Order saved successfully!");
     } catch (err) {
