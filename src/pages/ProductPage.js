@@ -117,8 +117,8 @@ export default function ProductPage() {
     return (
       <Container>
         <div className="row bg-light">
-          <div className="col-12 mt-5 imagePlaceholder"></div>
-          <div className="col-12 mt-5">
+          <div className="col-md-7 mt-5 imagePlaceholder"></div>
+          <div className="col-12 col-md-5 mt-5">
             <Placeholder as={Card.Title} animation="glow">
               <Placeholder xs={6} />
             </Placeholder>
@@ -139,10 +139,10 @@ export default function ProductPage() {
     <section className="site-section">
       <Container>
       <Row className="g-4">
-        <Col xs={12}>
+        <Col md={6}>
           <div className="page-panel">
-            <Row className="flex-column g-3">
-              <Col xs={12}>
+            <Row className="flex-md-row flex-column g-3">
+              <Col xs={12} md={9} className="order-md-1">
                 <Image
                   src={mainImage}
                   fluid
@@ -151,7 +151,7 @@ export default function ProductPage() {
                 />
               </Col>
 
-              <Col xs={12} className="d-flex flex-row justify-content-center gap-2 mt-2">
+              <Col xs={12} md={3} className="d-flex flex-md-column flex-row justify-content-center gap-2 mt-2 mt-md-0">
                 {thumbnails.map((img, index) => (
                   <Image
                     key={index}
@@ -175,7 +175,7 @@ export default function ProductPage() {
           </div>
         </Col>
 
-        <Col xs={12}>
+        <Col md={6}>
           <div className="page-panel h-100">
             <h3 className="mb-3">{product.name}</h3>
             <p className="mb-2"><b>Categories:</b> {product.products_categories?.length > 0

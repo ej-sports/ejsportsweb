@@ -52,13 +52,23 @@ const ProjectsPage = () => {
       </header>
       <div className="container pt-3 bg-light">
         {projects.map((project, index) => (
-          <div key={index} className="row mb-5">
-            <div className="col-12">
+          <div key={index} className="row align-items-center mb-5">
+            {/* Alternates Left/Right */}
+            <div
+              className={`col-md-6 ${
+                index % 2 === 0 ? "order-md-1" : "order-md-2"
+              }`}
+            >
               <h3>{project.title}</h3>
               <p>{project.description}</p>
             </div>
 
-            <div className="col-12">
+            {/* Image Carousel - Alternates Right/Left */}
+            <div
+              className={`col-md-6 ${
+                index % 2 === 0 ? "order-md-2" : "order-md-1"
+              }`}
+            >
               <Carousel>
                 {project.images.map((img, imgIndex) => (
                   <Carousel.Item key={imgIndex}>

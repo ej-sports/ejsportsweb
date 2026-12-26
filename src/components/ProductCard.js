@@ -8,7 +8,7 @@ export default function ProductCard(props) {
         const hasHoverImage = Boolean(p.image_url2);
 
         return (
-          <div className="col-6" key={p.id}>
+          <div className="col-12 col-md-6 col-lg-3" key={p.id}>
             <Card
               className={`product-card h-100${hasHoverImage ? " has-hover-image" : ""}`}
               as={Link}

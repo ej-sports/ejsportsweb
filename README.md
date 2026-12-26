@@ -10,7 +10,7 @@ Live site: [https://ejsports.com.sg](https://ejsports.com.sg)
 - Shop: browse products by sport and category
 - Cart and enquiry checkout
 - Customer login and registration
-- Admin: products, sports, categories, carousel, best sellers, and orders
+- Admin: products, sports, categories, carousel, and orders
 
 Admin access is granted when a logged-in user has `profiles.role = 'admin'` in Supabase.
 
@@ -65,7 +65,6 @@ Supabase holds products, orders, customer profiles, and uploaded images.
 Useful SQL files:
 
 - `supabase/carousel_slides.sql`
-- `supabase/best_sellers.sql`
 - `supabase/rls_policies.sql`
 
 Storage bucket: `EJsports`
@@ -82,4 +81,3 @@ Storage bucket: `EJsports`
 | `/register` | Register |
 | `/orders` | Customer order history |
 | `/admin` | Admin dashboard |
-| `/admin/best-sellers` | Choose homepage Best Sellers |

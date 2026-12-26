@@ -8,7 +8,7 @@ const Footer = () => {
     <footer className="footer text-white">
       <Container>
         <Row className="gy-4">
-          <Col xs={12}>
+          <Col md={6}>
             <h5 className="mb-3" style={{ fontFamily: "Righteous" }}>EJ Sports Engineering</h5>
             <Row>
               <Col xs={6}>
@@ -40,7 +40,7 @@ const Footer = () => {
             </Row>
           </Col>
 
-          <Col xs={12}>
+          <Col md={6} className="text-md-end">
             <p className="mb-1">
               12 Tampines North Drive 4, #06-25,<br />
               Stellar @ Tampines<br />
@@ -58,7 +58,7 @@ const Footer = () => {
             </p>
             <p className="mb-3">(+65) 8444 2590</p>
 
-            <div className="d-flex gap-2 footer-social">
+            <div className="d-flex justify-content-md-end gap-2 footer-social">
               <a href="#" aria-label="Facebook">
                 <FaFacebook />
               </a>

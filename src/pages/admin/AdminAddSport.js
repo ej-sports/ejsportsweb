@@ -3,15 +3,7 @@ import { Button, Container, Form, Modal, Table } from "react-bootstrap";
 import { FaEdit, FaPlus, FaTrash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import ImageUploader from "../../components/ImageUploader";
 import { supabase } from "../../supabaseClient";
-
-const getSafeStoragePath = (originalName) => {
-  const extMatch = originalName.match(/\.([a-zA-Z0-9]+)$/);
-  const ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
-  const uniqueId = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
-  return `5sa3j8_1/sports/${uniqueId}.${ext}`;
-};
 
 export default function AdminAddSport() {
   const navigate = useNavigate();
@@ -19,25 +11,14 @@ export default function AdminAddSport() {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [name, setName] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
-  const [images, setImages] = useState([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
   const fetchSports = async () => {
-    let { data, error: fetchError } = await supabase
+    const { data, error: fetchError } = await supabase
       .from("sports")
-      .select("id, sport_name, image_url")
+      .select("id, sport_name")
       .order("sport_name", { ascending: true });
-
-    if (fetchError) {
-      const fallback = await supabase
-        .from("sports")
-        .select("id, sport_name")
-        .order("sport_name", { ascending: true });
-      data = fallback.data;
-      fetchError = fallback.error;
-    }
 
     if (fetchError) {
       console.error("Error fetching sports:", fetchError.message);
@@ -54,8 +35,6 @@ export default function AdminAddSport() {
   const openCreate = () => {
     setEditingId(null);
     setName("");
-    setImageUrl("");
-    setImages([]);
     setError("");
     setShowModal(true);
   };
@@ -63,8 +42,6 @@ export default function AdminAddSport() {
   const openEdit = (sport) => {
     setEditingId(sport.id);
     setName(sport.sport_name || "");
-    setImageUrl(sport.image_url || "");
-    setImages([]);
     setError("");
     setShowModal(true);
   };
@@ -73,26 +50,7 @@ export default function AdminAddSport() {
     setShowModal(false);
     setEditingId(null);
     setName("");
-    setImageUrl("");
-    setImages([]);
     setError("");
-  };
-
-  const uploadImage = async () => {
-    if (images.length === 0) return null;
-
-    const file = images[0].file;
-    const fileName = getSafeStoragePath(file.name);
-
-    const { error: uploadError } = await supabase.storage
-      .from("EJsports")
-      .upload(fileName, file);
-    if (uploadError) {
-      throw new Error(uploadError.message);
-    }
-
-    const { data: publicUrl } = supabase.storage.from("EJsports").getPublicUrl(fileName);
-    return publicUrl.publicUrl;
   };
 
   const handleSave = async () => {
@@ -104,24 +62,16 @@ export default function AdminAddSport() {
 
     setSaving(true);
     try {
-      let nextImageUrl = imageUrl || null;
-      if (images.length > 0) {
-        nextImageUrl = await uploadImage();
-      }
-
-      const payload = {
-        sport_name: trimmed,
-        image_url: nextImageUrl,
-      };
-
       if (editingId) {
         const { error: updateError } = await supabase
           .from("sports")
-          .update(payload)
+          .update({ sport_name: trimmed })
           .eq("id", editingId);
         if (updateError) throw updateError;
       } else {
-        const { error: insertError } = await supabase.from("sports").insert([payload]);
+        const { error: insertError } = await supabase
+          .from("sports")
+          .insert([{ sport_name: trimmed }]);
         if (insertError) throw insertError;
       }
 
@@ -205,7 +155,6 @@ export default function AdminAddSport() {
         <Table responsive hover className="mb-0">
           <thead>
             <tr>
-              <th style={{ width: "80px" }}>Photo</th>
               <th>Sport</th>
               <th style={{ width: "120px" }}>Actions</th>
             </tr>
@@ -213,29 +162,13 @@ export default function AdminAddSport() {
           <tbody>
             {sports.length === 0 ? (
               <tr>
-                <td colSpan={3} className="text-center text-muted">
+                <td colSpan={2} className="text-center text-muted">
                   No sports yet.
                 </td>
               </tr>
             ) : (
               sports.map((sport) => (
                 <tr key={sport.id}>
-                  <td>
-                    {sport.image_url ? (
-                      <img
-                        src={sport.image_url}
-                        alt=""
-                        style={{
-                          width: 48,
-                          height: 48,
-                          objectFit: "cover",
-                          borderRadius: 8,
-                        }}
-                      />
-                    ) : (
-                      <span className="text-muted">—</span>
-                    )}
-                  </td>
                   <td>{sport.sport_name}</td>
                   <td>
                     <Button
@@ -268,7 +201,7 @@ export default function AdminAddSport() {
           <Modal.Title>{editingId ? "Edit Sport" : "Add Sport"}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Form.Group className="mb-3">
+          <Form.Group>
             <Form.Label>Sport name</Form.Label>
             <Form.Control
               value={name}
@@ -277,20 +210,6 @@ export default function AdminAddSport() {
               onKeyDown={(e) => e.key === "Enter" && handleSave()}
             />
             {error && <div className="text-danger mt-1">{error}</div>}
-          </Form.Group>
-          <Form.Group>
-            <Form.Label>Square photo</Form.Label>
-            {imageUrl && images.length === 0 && (
-              <div className="mb-2">
-                <img
-                  src={imageUrl}
-                  alt="Current"
-                  style={{ width: 96, height: 96, objectFit: "cover", borderRadius: 8 }}
-                />
-                <div className="text-muted small">Upload a new image to replace this one.</div>
-              </div>
-            )}
-            <ImageUploader images={images} onImageUpload={setImages} maxImages={1} />
           </Form.Group>
         </Modal.Body>
         <Modal.Footer>
