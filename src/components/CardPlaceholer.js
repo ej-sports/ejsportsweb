@@ -11,7 +11,7 @@ export default function CardPlaceholder() {
             <div className="row">
                 {myArray.map(m => {
                     return (
-                        <div className="col-12 col-md-6 col-lg-3 mb-5" key={m}>
+                        <div className="col-6 mb-4" key={m}>
                             <div className="cardLoad">
                                 <div className="card__image"></div>
                                 <div className="card__content">

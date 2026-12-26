@@ -44,7 +44,7 @@ const ContactUs = () => {
         </Col>
       </Row>
       <Row className="mb-4 g-4">
-        <Col md={6}>
+        <Col xs={12}>
           <div className="page-panel h-100">
             <h4>Get in Touch</h4>
             <Form onSubmit={handleSubmit}>
@@ -69,7 +69,7 @@ const ContactUs = () => {
             {status && <p className="mt-3 mb-0">{status}</p>}
           </div>
         </Col>
-        <Col md={6}>
+        <Col xs={12}>
           <div className="page-panel h-100">
             <h4>Contact Information</h4>
             <p><strong>Email:</strong> ejsportseng@gmail.com<br />batam@ejsports.com.sg</p>

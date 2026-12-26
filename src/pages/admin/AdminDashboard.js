@@ -24,6 +24,13 @@ const sections = [
     accent: "var(--brand-blue)",
   },
   {
+    title: "Best Sellers",
+    description: "Choose up to 6 products to feature on the homepage.",
+    path: "/admin/best-sellers",
+    button: "Manage Best Sellers",
+    accent: "var(--brand-orange)",
+  },
+  {
     title: "Orders",
     description: "View and manage customer orders.",
     path: "/admin/orders",

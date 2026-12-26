@@ -282,14 +282,14 @@ useEffect(() => {
 
           {cartItems && cartItems.length !== 0 ? (
             <div className="row mt-3 px-4 px-lg-5">
-              <div className="col-12 col-lg-7">
+              <div className="col-12">
                 {cartItems.map((c, index) => (
                   <div
                     className="d-flex flex-wrap mb-3 p-3 border rounded position-relative"
                     style={{ minHeight: "200px" }}
                     key={c.id || index}
                   >
-                    <div className="col-12 col-md-4 d-flex align-items-center justify-content-center">
+                    <div className="col-12 d-flex align-items-center justify-content-center">
                       <img
                         src={loggedIn ? c.products.image_url : c.image_url}
                         alt={loggedIn ? c.products.name : c.name}
@@ -300,7 +300,7 @@ useEffect(() => {
                         }}
                       />
                     </div>
-                    <div className="col-12 col-md-8 pt-3 pt-md-0 ps-md-4 d-flex flex-column justify-content-between">
+                    <div className="col-12 pt-3 d-flex flex-column justify-content-between">
                       <div>
                         <h4 className="cartItemName pe-1">
                           {loggedIn ? c.products.name : c.name}
@@ -345,7 +345,7 @@ useEffect(() => {
                 ))}
               </div>
 
-              <div className="col-12 col-lg-5 pt-4 ps-4">
+              <div className="col-12 pt-4">
                 <h4 className="mb-4">Order Summary</h4>
                 <div className="border p-3 rounded">
                   {cartItems.map((c, index) => (

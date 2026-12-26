@@ -165,7 +165,7 @@ export default function ProductsListing() {
                     </div>
                     <div className="page-panel mb-4">
                     <div className="row g-2 align-items-center">
-                        <div className="col-lg-9 d-flex gap-2">
+                        <div className="col-12 d-flex gap-2">
                             <input
                                 type="text"
                                 className='form-control'
@@ -179,7 +179,7 @@ export default function ProductsListing() {
                                 Search
                             </Button>
                         </div>
-                        <div className="col-lg-3">
+                        <div className="col-12">
                             <Button className="btn-brand-blue w-100" onClick={() => setShow(true)}>
                                 Filters
                             </Button>

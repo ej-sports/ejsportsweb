@@ -11,14 +11,14 @@ const AboutUs = () => {
       </Row>
       <div className="page-panel mb-4">
       <Row className="mb-4">
-        <Col md={6}>
+        <Col xs={12} className="mb-3">
           <h4>Mission</h4>
           <p className="text-muted mb-0">
             To offer every sport quality equipment, excellent service, and
             creative solutions that bring out the best of athletes.
           </p>
         </Col>
-        <Col md={6}>
+        <Col xs={12}>
           <h4>Vision</h4>
           <p className="text-muted mb-0">Elevate Sports for Every Athlete, Everywhere.</p>
         </Col>
