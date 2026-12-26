@@ -104,7 +104,7 @@ export default function Login() {
     <Fragment>
       <Container>
         <div className="row justify-content-center mt-5">
-          <div className="col-md-6 col-lg-5 p-4 shadow-sm border rounded bg-white">
+          <div className="col-12 p-4 shadow-sm border rounded bg-white">
             <h2 className="text-center mb-4">Sign In</h2>
 
             <Form>

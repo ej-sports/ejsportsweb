@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import "./App.css";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 //=== Components ===
@@ -36,7 +36,56 @@ import AdminRoute from "./components/AdminRoutes";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminOrderList from "./pages/admin/AdminOrderList";
 import AdminCarousel from "./pages/admin/AdminCarousel";
+import AdminBestSellers from "./pages/admin/AdminBestSellers";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+
+function AppLayout() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
+
+  return (
+    <div className={`page-container${isAdmin ? "" : " site-shell"}`}>
+      <div className="content pb-3">
+        <NavBar />
+
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/shop" element={<ProductsListing />} />
+          <Route path="/shop/sports/:sportsId" element={<ProductsListing />} />
+          <Route path="/shop/category/:categoryId" element={<ProductsListing />} />
+          <Route path="/products/:productId" element={<ProductPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/about-us" element={<AboutUs />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/stripe" element={<Stripe />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/napfa" element={<Napfa />} />
+
+          {/* Admin Routes */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin" element={<AdminRoute />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="create" element={<AdminCreate />} />
+            <Route path="create-sport" element={<AdminAddSport />} />
+            <Route path="sports" element={<AdminAddSport />} />
+            <Route path="create-categories" element={<AdminAddCategories />} />
+            <Route path="categories" element={<AdminAddCategories />} />
+            <Route path="list" element={<AdminList />} />
+            <Route path="edit/:productId" element={<AdminEditProduct />} />
+            <Route path="orders" element={<AdminOrderList />} />
+            <Route path="carousel" element={<AdminCarousel />} />
+            <Route path="best-sellers" element={<AdminBestSellers />} />
+          </Route>
+        </Routes>
+      </div>
+      <Footer />
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -47,57 +96,7 @@ function App() {
             <SportsProvider>
               <CategoriesProvider>
                 <AuthProvider>
-                  <div className="page-container">
-                    <div className="content pb-3">
-                      <NavBar />
-
-                      <Routes>
-                        <Route path="/" element={<LandingPage />} />
-                        <Route
-                          path="/shop"
-                          element={<ProductsListing />}
-                        />
-                        <Route
-                          path="/shop/sports/:sportsId"
-                          element={<ProductsListing />}
-                        />
-                        <Route
-                          path="/shop/category/:categoryId"
-                          element={<ProductsListing />}
-                        />
-                        <Route
-                          path="/products/:productId"
-                          element={<ProductPage />}
-                        />
-                        <Route path="/login" element={<Login />} />
-                        <Route path="/register" element={<Register />} />
-                        <Route path="/cart" element={<Cart />} />
-                        <Route path="/about-us" element={<AboutUs />} />
-                        <Route path="/profile" element={<Profile />} />
-                        <Route path="/stripe" element={<Stripe />} />
-                        <Route path="/orders" element={<Orders />} />
-                        <Route path="/contact-us" element={<ContactUs />}/>
-                        <Route path="/portfolio" element={<Portfolio />} />
-                        <Route path="/napfa" element={<Napfa />}/>
-                        
-                        {/* Admin Routes */}
-                        <Route path="/admin/login" element={<AdminLogin />} />
-                        <Route path="/admin" element={<AdminRoute />}>
-                          <Route index element={<AdminDashboard />} />
-                          <Route path="create" element={<AdminCreate />} />
-                          <Route path="create-sport" element={<AdminAddSport />} />
-                          <Route path="sports" element={<AdminAddSport />} />
-                          <Route path="create-categories" element={<AdminAddCategories />} />
-                          <Route path="categories" element={<AdminAddCategories />} />
-                          <Route path="list" element={<AdminList />} />
-                          <Route path="edit/:productId" element={<AdminEditProduct />} />
-                          <Route path="orders" element={<AdminOrderList />} />
-                          <Route path="carousel" element={<AdminCarousel />} />
-                        </Route>
-                      </Routes>
-                    </div>
-                    <Footer />
-                  </div>
+                  <AppLayout />
                 </AuthProvider>
               </CategoriesProvider>
             </SportsProvider>
