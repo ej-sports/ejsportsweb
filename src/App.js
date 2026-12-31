@@ -36,6 +36,7 @@ import AdminRoute from "./components/AdminRoutes";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminOrderList from "./pages/admin/AdminOrderList";
 import AdminCarousel from "./pages/admin/AdminCarousel";
+import AdminBestSellers from "./pages/admin/AdminBestSellers";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 
 function App() {
@@ -93,6 +94,7 @@ function App() {
                           <Route path="edit/:productId" element={<AdminEditProduct />} />
                           <Route path="orders" element={<AdminOrderList />} />
                           <Route path="carousel" element={<AdminCarousel />} />
+                          <Route path="best-sellers" element={<AdminBestSellers />} />
                         </Route>
                       </Routes>
                     </div>
