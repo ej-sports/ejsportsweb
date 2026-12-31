@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Container, Row, Col, Card } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import { supabase } from "../supabaseClient";
 
@@ -20,8 +20,7 @@ export default function BestSellers() {
             id,
             name,
             image_url,
-            image_url2,
-            sports (sport_name)
+            image_url2
           )
         `
         )
@@ -53,41 +52,29 @@ export default function BestSellers() {
             Popular equipment chosen for schools and organisations.
           </p>
         </div>
-        <Row className="g-3">
+        <div className="best-sellers-grid">
           {products.map((product) => {
             const hasHoverImage = Boolean(product.image_url2);
 
             return (
-              <Col key={product.id} xs={6} md={4}>
-                <Card
-                  className={`product-card h-100${hasHoverImage ? " has-hover-image" : ""}`}
-                  as={Link}
-                  to={`/products/${product.id}`}
-                >
-                  <div className="card-img-wrap">
-                    <Card.Img
-                      variant="top"
-                      src={product.image_url}
-                      alt={product.name}
-                    />
-                    {hasHoverImage && (
-                      <Card.Img
-                        variant="top"
-                        className="back-img"
-                        src={product.image_url2}
-                        alt={`${product.name} alternate`}
-                      />
-                    )}
-                  </div>
-                  <Card.Body>
-                    <Card.Title>{product.name}</Card.Title>
-                    <Card.Text>{product.sports?.sport_name || "Sport"}</Card.Text>
-                  </Card.Body>
-                </Card>
-              </Col>
+              <Link
+                key={product.id}
+                to={`/products/${product.id}`}
+                className={`best-seller-tile${hasHoverImage ? " has-hover-image" : ""}`}
+              >
+                <img src={product.image_url} alt={product.name} />
+                {hasHoverImage && (
+                  <img
+                    className="best-seller-hover"
+                    src={product.image_url2}
+                    alt={`${product.name} alternate`}
+                  />
+                )}
+                <span className="best-seller-name">{product.name}</span>
+              </Link>
             );
           })}
-        </Row>
+        </div>
       </Container>
     </section>
   );
